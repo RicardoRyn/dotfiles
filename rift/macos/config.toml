@@ -31,12 +31,13 @@
 "Alt + O" = { resize_window_by = { amount = 0.1 } }
 "Alt + Y" = { resize_window_by = { amount = -0.1 } }
 "Alt + Shift + F" = "toggle_fullscreen_within_gaps"
-"Alt + Shift + R" = "reload_config"
 "Alt + Shift + Q" = "close_window"
 "Alt + Shift + O" = "show_mission_control_all"
 "Alt + Shift + Space" = { toggle_window_floating = { center = true } }
 "Alt + Space" = "toggle_focus_floating"
 "Alt + Return" = { exec = ["rex", "do", "client.window.new"] }
+"Alt + Shift + S" = { set_workspace_layout = { mode = "stack" } }
+"Alt + Shift + R" = { set_workspace_layout = { mode = "scrolling" } }
 
 [settings]
 default_disable = false
@@ -112,6 +113,7 @@ window_previews = true
 hide_toolbar = true
 fade_enabled = true
 fade_duration_ms = 180
+prevent_wrapping = true
 
 [virtual_workspaces]
 mode = "global"
