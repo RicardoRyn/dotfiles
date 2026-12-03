@@ -18,6 +18,11 @@ mode = "symlink-each"
 source = "jj/windows/config.toml"
 mode = "symlink"
 
+# mihomoctl
+[dotfiles."~/AppData/Roaming/nushell/mihomoctl.nu"]
+source = "mihomoctl/windows/mihomoctl.nu"
+mode = "symlink"
+
 # nushell
 [dotfiles."~/AppData/Roaming/nushell"]
 source = "nushell/windows"

@@ -48,3 +48,4 @@ source ~/.zoxide.nu
 use ~/appdata/roaming/nushell/virtual_environments/nu_conda_2/conda.nu
 use ~/appdata/roaming/nushell/completions-jj.nu *
 use ~/appdata/roaming/nushell/utils.nu *
+use ~/appdata/roaming/nushell/mihomoctl.nu

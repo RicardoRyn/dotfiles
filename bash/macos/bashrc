@@ -31,7 +31,6 @@ function jj() {
   fi
   command jj --config-file "$theme" "$@"
 }
-
 function nvim() {
   local log="${TMPDIR:-/tmp}nvim-startup-$$.log"
   rm -f "$log"

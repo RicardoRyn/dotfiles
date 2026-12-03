@@ -39,6 +39,11 @@ mode = "symlink-each"
 source = "kitty/macos"
 mode = "symlink-each"
 
+# mihomoctl
+[dotfiles."~/.local/bin/mihomoctl"]
+source = "mihomoctl/macos/mihomoctl"
+mode = "symlink"
+
 # newsboat
 [dotfiles."~/.config/newsboat/config"]
 source = "newsboat/macos/config"
