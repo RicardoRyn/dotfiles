@@ -8,6 +8,8 @@
 "Alt + Shift + J" = { move_window_to_workspace = "next" }
 "Alt + Shift + K" = { move_window_to_workspace = "prev" }
 "Alt + Shift + L" = { move_node = "right" }
+"Ctrl + Alt + Shift + H" = { join_window = "left" }
+"Ctrl + Alt + Shift + L" = { join_window = "right" }
 "Alt + 1" = { switch_to_workspace = 0 }
 "Alt + 2" = { switch_to_workspace = 1 }
 "Alt + 3" = { switch_to_workspace = 2 }
@@ -27,6 +29,7 @@
 "Alt + Shift + 8" = { move_window_to_workspace = { workspace = 7, follow = true } }
 "Alt + Shift + 9" = { move_window_to_workspace = { workspace = 8, follow = true } }
 "Alt + C" = "center_selection"
+"Alt + R" = "snap_strip"
 "Alt + F" = { switch_preset_column_width = { backwards = false } }
 "Alt + O" = { resize_window_by = { amount = 0.1 } }
 "Alt + Y" = { resize_window_by = { amount = -0.1 } }
@@ -92,7 +95,7 @@ default_orientation = "perpendicular"
 [settings.ui.menu_bar]
 enabled = true
 display_style = "label"
-active_label = "name"
+active_label = "index"
 show_fullscreen_indicator = true
 show_empty = false
 mode = "all"
@@ -103,8 +106,8 @@ enabled = true
 hover = "hover"
 horiz_placement = "bottom"
 vert_placement = "right"
-thickness = 25
-spacing = 2
+thickness = 25.0
+spacing = 2.0
 
 [settings.ui.mission_control]
 enabled = true
@@ -119,24 +122,32 @@ prevent_wrapping = true
 mode = "global"
 default_workspace_count = 9
 workspace_names = [
-  "1", "2", "3", "4", "5", "6", "7", "8", "9"
+	"Code",
+	"Temp",
+	"Web",
+	"Read",
+	"Agent",
+	"W6",
+	"W7",
+	"W8",
+	"Chat"
 ]
 workspace_auto_back_and_forth = false
 workspace_rules = [
-  {workspace = "1", display = ["top", "builtin"]},
-  {workspace = "2", display = ["builtin"]},
-  {workspace = "3", display = ["top", "builtin"]},
-  {workspace = "4", display = ["top", "builtin"]},
-  {workspace = "5", display = ["top", "builtin"]},
-  {workspace = "6", display = ["top", "builtin"]},
-  {workspace = "7", display = ["top", "builtin"]},
-  {workspace = "8", display = ["top", "builtin"]},
-  {workspace = "9", display = ["top", "builtin"]},
+	{ display = ["top", "builtin"], workspace = 0 },
+	{ display = "builtin", workspace = 1 },
+	{ display = ["top", "builtin"], workspace = 2 },
+	{ display = ["top", "builtin"], workspace = 3 },
+	{ display = ["top", "builtin"], workspace = 4 },
+	{ display = ["top", "builtin"], workspace = 5 },
+	{ display = ["top", "builtin"], workspace = 6 },
+	{ display = ["top", "builtin"], workspace = 7 },
+	{ display = ["top", "builtin"], workspace = 8 },
 ]
 app_rules = [
   { app_id = "com.apple.Calculator", floating = true },
   { app_id = "com.apple.systempreferences", floating = true },
-  { app_id = "app.zen-browser.zen", workspace = "3" },
-  { app_id = "com.tencent.qq", workspace = "9" },
-  { app_id = "com.tencent.xinWeChat", workspace = "9" },
+	{ app_id = "app.zen-browser.zen", floating = false, focus = false, workspace = 2 },
+	{ app_id = "com.tencent.qq", floating = false, focus = false, workspace = 8 },
+	{ app_id = "com.tencent.xinWeChat", floating = false, focus = false, workspace = 8 }
 ]
