@@ -121,6 +121,7 @@ prevent_wrapping = true
 [virtual_workspaces]
 mode = "global"
 default_workspace_count = 9
+switch_back_when_empty = false
 workspace_names = [
 	"Code",
 	"Temp",
