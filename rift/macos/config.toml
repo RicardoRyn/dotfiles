@@ -63,9 +63,9 @@ exit_fullscreen_on_move_focus = false
 
 [settings.layout.gaps.outer]
 top = 0.0
-left = 0.0
-bottom = 0.0
-right = 0.0
+left = 3.0
+bottom = 3.0
+right = 3.0
 
 [settings.layout.gaps.inner]
 horizontal = 3.0

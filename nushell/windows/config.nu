@@ -1,10 +1,5 @@
 alias ll = ls -l
 alias la = ls -a
-alias lla = ls -al
-alias vide = neovide
-alias lg = lazygit
-alias lj = lazyjj -r "all()"
-alias ju = jjui -r "all()"
 alias jf = jj git fetch
 alias jp = jj git push
 alias ts = tailscale
@@ -48,4 +43,3 @@ source ~/.zoxide.nu
 use ~/appdata/roaming/nushell/virtual_environments/nu_conda_2/conda.nu
 use ~/appdata/roaming/nushell/completions-jj.nu *
 use ~/appdata/roaming/nushell/utils.nu *
-use ~/appdata/roaming/nushell/mihomoctl.nu

@@ -48,7 +48,7 @@ mode = "symlink-each"
 source = "rime/shared/default.custom.yaml"
 mode = "symlink"
 variants = [
-    { os = "macos", target = "~/.config/rime/default.custom.yaml" },
+    { os = "macos", target = "~/Library/Rime/default.custom.yaml" },
     { os = "windows", target = "~/AppData/Roaming/Rime/default.custom.yaml" },
 ]
 

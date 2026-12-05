@@ -1,5 +1,7 @@
 eval "$(/opt/homebrew/bin/brew shellenv bash)"
 
+[[ -r "/opt/homebrew/etc/profile.d/bash_completion.sh" ]] && . "/opt/homebrew/etc/profile.d/bash_completion.sh"
+
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
 if [[ -f ~/.bashrc ]]; then
