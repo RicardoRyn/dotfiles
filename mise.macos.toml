@@ -124,9 +124,10 @@ mode = "symlink"
 # --- casks ---
 "brew-cask:karabiner-elements" = "latest"    # pkg：sudo + 系统扩展授权（手动）
 "brew-cask:squirrel-app" = "latest"          # pkg：sudo；装完注销重登（手动）
+"brew-cask:tailscale-app" = "latest"         # pkg：系统扩展批准 + 登录（手动）
 "brew-cask:hammerspoon" = "latest"
 "brew-cask:magpie" = "latest"
-"brew-cask:tailscale-app" = "latest"         # pkg：系统扩展批准 + 登录（手动）
+"brew-cask:easydict" = "latest"
 
 [bootstrap.user]
 login_shell = "bash"
