@@ -52,6 +52,11 @@ mode = "symlink"
 source = "newsboat/macos/urls"
 mode = "symlink"
 
+# rex
+[dotfiles."~/.config/rex"]
+source = "rex/macos"
+mode = "symlink-each"
+
 # rift
 [dotfiles."~/.config/rift"]
 source = "rift/macos"
