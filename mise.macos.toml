@@ -16,6 +16,11 @@ mode = "symlink-each"
 source = "git/macos"
 mode = "symlink-each"
 
+# ghostty
+[dotfiles."~/.config/ghostty"]
+source = "ghostty/macos"
+mode = "symlink-each"
+
 # hammerspoon
 [dotfiles."~/.hammerspoon"]
 source = "hammerspoon/macos"

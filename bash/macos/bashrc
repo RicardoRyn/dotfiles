@@ -7,10 +7,14 @@
 # PATH 与环境变量
 ################################################################################
 [[ -f ~/.bashrc.env ]] && source ~/.bashrc.env
+
 case ":$PATH:" in
 *":$HOME/.local/bin:"*) ;;
 *) export PATH="$HOME/.local/bin:$PATH" ;;
 esac
+
+# 工具初始化
+eval "$(zoxide init bash)"
 
 # keg-only formulae（brew 装完不会自动链接，需手动补齐）
 for _keg in ffmpeg-full imagemagick-full; do
@@ -21,9 +25,6 @@ for _keg in ffmpeg-full imagemagick-full; do
   esac
 done
 unset _keg
-
-# 工具初始化
-eval "$(zoxide init bash)"
 
 export EDITOR="nvim"
 
