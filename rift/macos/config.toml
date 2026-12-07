@@ -123,32 +123,34 @@ mode = "global"
 default_workspace_count = 9
 switch_back_when_empty = false
 workspace_names = [
-	"Code",
-	"Temp",
-	"Web",
-	"Read",
-	"Agent",
-	"W6",
-	"W7",
-	"W8",
-	"Chat"
+  "Code",
+  "Temp",
+  "Web",
+  "Read",
+  "Agent",
+  "W6",
+  "W7",
+  "Plan",
+  "Chat"
 ]
 workspace_auto_back_and_forth = false
 workspace_rules = [
-	{ display = ["top", "builtin"], workspace = 0 },
-	{ display = "builtin", workspace = 1 },
-	{ display = ["top", "builtin"], workspace = 2 },
-	{ display = ["top", "builtin"], workspace = 3 },
-	{ display = ["top", "builtin"], workspace = 4 },
-	{ display = ["top", "builtin"], workspace = 5 },
-	{ display = ["top", "builtin"], workspace = 6 },
-	{ display = ["top", "builtin"], workspace = 7 },
-	{ display = ["top", "builtin"], workspace = 8 },
+  { display = ["top", "builtin"], workspace = 0 },
+  { display = "builtin", workspace = 1 },
+  { display = ["top", "builtin"], workspace = 2 },
+  { display = ["top", "builtin"], workspace = 3 },
+  { display = ["top", "builtin"], workspace = 4 },
+  { display = ["top", "builtin"], workspace = 5 },
+  { display = ["top", "builtin"], workspace = 6 },
+  { display = ["top", "builtin"], workspace = 7 },
+  { display = ["top", "builtin"], workspace = 8 },
 ]
 app_rules = [
   { app_id = "com.apple.Calculator", floating = true },
   { app_id = "com.apple.systempreferences", floating = true },
-	{ app_id = "app.zen-browser.zen", floating = false, focus = false, workspace = 2 },
-	{ app_id = "com.tencent.qq", floating = false, focus = false, workspace = 8 },
-	{ app_id = "com.tencent.xinWeChat", floating = false, focus = false, workspace = 8 }
+  { app_id = "app.zen-browser.zen", floating = false, focus = false, workspace = 2 },
+  { app_id = "com.apple.iCal", floating = false, focus = false, workspace = 7 },
+  { app_id = "com.tencent.qq", floating = false, focus = false, workspace = 8 },
+  { app_id = "com.tencent.xinWeChat", floating = false, focus = false, workspace = 8 },
+  { app_id = "com.apple.mail", floating = false, focus = false, workspace = 8 },
 ]
