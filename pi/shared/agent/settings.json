@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.9.1",
   "defaultProvider": "magpie",
   "defaultModel": "group/smart-split",
   "packages": [
@@ -11,6 +11,7 @@
   ],
   "hideThinkingBlock": true,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.13.1"
-  }
+    "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.14.0"
+  },
+  "radiusIntroShown": true
 }

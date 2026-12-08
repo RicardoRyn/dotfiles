@@ -5,9 +5,11 @@
 "Alt + K" = { move_focus = "up" }
 "Alt + L" = { move_focus = "right" }
 "Alt + Shift + H" = { move_node = "left" }
-"Alt + Shift + J" = { move_window_to_workspace = "next" }
-"Alt + Shift + K" = { move_window_to_workspace = "prev" }
 "Alt + Shift + L" = { move_node = "right" }
+"Alt + Shift + J" = { move_node = "down" }
+"Alt + Shift + K" = { move_node = "up" }
+# "Alt + Shift + J" = { move_window_to_workspace = "next" }
+# "Alt + Shift + K" = { move_window_to_workspace = "prev" }
 "Ctrl + Alt + Shift + H" = { join_window = "left" }
 "Ctrl + Alt + Shift + L" = { join_window = "right" }
 "Alt + 1" = { switch_to_workspace = 0 }
@@ -131,7 +133,7 @@ workspace_names = [
   "W6",
   "W7",
   "Plan",
-  "Chat"
+  "Mesg"
 ]
 workspace_auto_back_and_forth = false
 workspace_rules = [
@@ -149,6 +151,7 @@ app_rules = [
   { app_id = "com.apple.Calculator", floating = true },
   { app_id = "com.apple.systempreferences", floating = true },
   { app_id = "app.zen-browser.zen", floating = false, focus = false, workspace = 2 },
+  { app_id = "org.zotero.zotero", floating = false, focus = false, workspace = 3 },
   { app_id = "com.apple.iCal", floating = false, focus = false, workspace = 7 },
   { app_id = "com.tencent.qq", floating = false, focus = false, workspace = 8 },
   { app_id = "com.tencent.xinWeChat", floating = false, focus = false, workspace = 8 },

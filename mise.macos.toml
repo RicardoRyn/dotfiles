@@ -62,6 +62,11 @@ mode = "symlink-each"
 source = "rift/macos"
 mode = "symlink-each"
 
+# riftborders
+[dotfiles."~/.config/riftborders"]
+source = "riftborders/macos"
+mode = "symlink-each"
+
 # rime
 [dotfiles."~/Library/Rime/rime_ice.custom.yaml"]
 source = "rime/macos/rime_ice.custom.yaml"
@@ -121,6 +126,7 @@ mode = "symlink"
 "brew:imagemagick-full" = "latest" # keg-only，PATH 见 bashrc
 "brew:tailscale" = "latest" # CLI（bashrc 的 ts='tailscale' 用到）；tailscale-app cask 只装 GUI 不含命令行
 "brew:acsandmann/tap/rift" = "latest"
+# "brew:acsandmann/tap/riftborders" = "latest"
 # --- casks ---
 "brew-cask:karabiner-elements" = "latest"    # pkg：sudo + 系统扩展授权（手动）
 "brew-cask:squirrel-app" = "latest"          # pkg：sudo；装完注销重登（手动）
@@ -128,6 +134,10 @@ mode = "symlink"
 "brew-cask:hammerspoon" = "latest"
 "brew-cask:magpie" = "latest"
 "brew-cask:easydict" = "latest"
+"brew-cask:font-maple-mono-nf-cn" = "latest"
+"brew-cask:zotero" = "latest"
+"brew-cask:mactex-no-gui" = "latest"         # 6.9G
+"brew-cask:skim" = "latest"
 
 [bootstrap.user]
 login_shell = "bash"
@@ -137,12 +147,17 @@ description = "收尾：yazi 插件、rime-ice、rift 服务、glass_launcher，
 run = [
   # yazi 安装插件
   "ya pkg install",
+
   # rime 雾凇拼音
   'if [ ! -f "$HOME/Library/Rime/rime_ice.schema.yaml" ]; then tmp=$(mktemp -d) && git clone --depth 1 https://github.com/iDvel/rime-ice "$tmp/rime-ice" && rm -rf "$tmp/rime-ice/.git" && mkdir -p "$HOME/Library/Rime" && cp -Rn "$tmp/rime-ice/." "$HOME/Library/Rime/" && rm -rf "$tmp"; fi',
+
   # rift 后台服务
   'rift service install || echo "warn: rift service install 失败；先授权辅助功能，再跑 rift service install && rift service start"',
+  # 'brew services start acsandmann/tap/riftborders || echo "warn: brew services start acsandmann/tap/riftborders 失败"',
+
   # hammerspoon glass_launcher 编译模块
   'if xcrun -f swiftc >/dev/null 2>&1; then bash "$HOME/.hammerspoon/modules/glass_launcher/build.sh" || echo "warn: glass_launcher 编译失败（需 macOS 26 SDK），已跳过"; else echo "skip: 无 swiftc，glass_launcher 未编译"; fi',
+
   # 手动步骤清单
   '''printf '\n========== 手动步骤清单（无法自动化） ==========\n1.（可选）throne（若已手动安装）：启动、导入订阅、开 TUN\n2. karabiner-elements：系统设置里允许驱动扩展（可能需重启）\n3. squirrel-app：注销重登，然后在输入法菜单里「重新部署」\n4. tailscale：批准系统扩展并登录\n5. hammerspoon / rift：授权辅助功能；rift 还需开启「显示器具有单独的空间」，然后 rift service start\n6. SSH key：拷入 ~/.ssh（id_rsa / id_rsa.pub / allowed_signers），否则 jj/git 签名失败\n7. pi：provider（magpie）登录/密钥；npm 扩展首启自动装\n8. 安装 neovim 配置及 nvim_dev 插件\n9. gh auth 登录 Github 命令行\n================================================\n提示：开新终端才会进入 brew bash 登录 shell。\n' ''',
 ]
