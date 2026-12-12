@@ -52,6 +52,11 @@ mode = "symlink"
 source = "newsboat/macos/urls"
 mode = "symlink"
 
+# qingjian
+[dotfiles."~/Library/Application Support/Qingjian/config.toml"]
+source = "qingjian/macos/config.toml"
+mode = "symlink"
+
 # rex
 [dotfiles."~/.config/rex"]
 source = "rex/macos"
