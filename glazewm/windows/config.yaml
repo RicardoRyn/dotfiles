@@ -275,7 +275,7 @@ keybindings:
   # `shell-exec %ProgramFiles%/Git/git-bash.exe` to start Windows
   # Terminal and Git Bash respectively.
   # - commands: ["shell-exec alacritty.exe"]
-  - commands: ["shell-exec rex.exe"]
+  - commands: ["shell-exec rex -C t8 do client.window.new"]
     bindings: ["alt+enter"]
 
   # Focus the next/previous active workspace defined in `workspaces` config.

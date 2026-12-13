@@ -40,7 +40,7 @@
 "Alt + Shift + O" = "show_mission_control_all"
 "Alt + Shift + Space" = { toggle_window_floating = { center = true } }
 "Alt + Space" = "toggle_focus_floating"
-"Alt + Return" = { exec = ["rex", "do", "client.window.new"] }
+"Alt + Return" = { exec = ["rex", "-C", "mac", "do", "client.window.new"] }
 "Alt + Shift + S" = { set_workspace_layout = { mode = "stack" } }
 "Alt + Shift + R" = { set_workspace_layout = { mode = "scrolling" } }
 
