@@ -10,7 +10,6 @@ key = "~/.ssh/id_rsa.pub"
 backends.ssh.allowed-signers = "~/.ssh/allowed_signers"
 
 [git]
-write-change-id-header = true
 private-commits = '''description(glob:'WIP:*')'''
 
 [revsets]
@@ -33,6 +32,7 @@ show-cryptographic-signatures = true
 
 [aliases]
 l = ["log", "-r", "::", "-n", "20"]
+ld = ["log", "-T", "builtin_log_detailed"]
 # `jj stack <revset>` to include specific revs
 stack = ["rebase", "--after", "trunk()", "--before", "closest_merge(@)", "--revision"]
 # `jj stage` to include the whole stack after the megamerge
