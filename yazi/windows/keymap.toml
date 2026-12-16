@@ -91,3 +91,18 @@ desc = "Sort by size"
 on   = [ ",", "S" ]
 run  = "sort size --reverse=yes"
 desc = "Sort by size (reverse)"
+
+[[mgr.prepend_keymap]]
+on = ["C", "w"]
+run = 'shell -- nu -c "cp E:/Desktop/office_templates/blank.docx ."'
+desc = "Copy blank Word template to current directory"
+
+[[mgr.prepend_keymap]]
+on = ["C", "e"]
+run = 'shell -- nu -c "cp E:/Desktop/office_templates/blank.xlsx ."'
+desc = "Copy blank Excel template to current directory"
+
+[[mgr.prepend_keymap]]
+on = ["C", "p"]
+run = 'shell -- nu -c "cp E:/Desktop/office_templates/blank.pptx ."'
+desc = "Copy blank PowerPoint template to current directory"
