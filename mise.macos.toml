@@ -120,6 +120,7 @@ mode = "symlink"
 "brew:ripgrep" = "latest"
 "brew:fzf" = "latest"
 "brew:resvg" = "latest"
+"brew:tokei" = "latest"
 "brew:bash-completion@2" = "latest" # 配套 flyline；brew bash 是 5.x，必须用 @2（不带 @2 的是给 Bash 3 的）
 "brew:pi-coding-agent" = "latest" # 社区 formula；更新用 brew upgrade，不用 pi update
 "brew:ffmpeg-full" = "latest"     # keg-only，PATH 见 bashrc
