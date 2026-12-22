@@ -48,6 +48,15 @@ variants = [
 source = "pi/shared"
 mode = "symlink-each"
 
+# rex
+[dotfiles."rex"]
+source = "rex/shared"
+mode = "symlink-each"
+variants = [
+    { os = "macos", target = "~/.config/rex" },
+    { os = "windows", target = "~/AppData/Roaming/rex" },
+]
+
 # rime
 [dotfiles."rime/default.custom.yaml"]
 source = "rime/shared/default.custom.yaml"
