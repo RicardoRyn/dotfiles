@@ -43,6 +43,7 @@
 "Alt + Return" = { exec = ["rex", "-C", "mac", "do", "client.window.new"] }
 "Alt + Shift + S" = { set_workspace_layout = { mode = "stack" } }
 "Alt + Shift + R" = { set_workspace_layout = { mode = "scrolling" } }
+"Alt + Shift + T" = { set_workspace_layout = { mode = "traditional" } }
 
 [settings]
 default_disable = false
@@ -75,14 +76,14 @@ vertical = 3.0
 
 [settings.layout.scrolling]
 animate = true
-column_width_ratio = 0.7
+column_width_ratio = 0.8
 preserve_window_sizes = true
 expand_single_column = false
 min_column_width_ratio = 0.3
 max_column_width_ratio = 1.0
 alignment = "center"
-focus_navigation_style = "niri"
-preset_column_widths = [0.5, 0.7, 1.0]
+focus_navigation_style = "anchored"
+preset_column_widths = [0.5, 0.8, 1.0]
 
 [settings.layout.scrolling.gestures]
 enabled = true
@@ -102,6 +103,7 @@ show_fullscreen_indicator = true
 show_empty = false
 mode = "all"
 current_display_only = false
+show_binding_mode = true
 
 [settings.ui.stack_line]
 enabled = true
@@ -125,15 +127,15 @@ mode = "global"
 default_workspace_count = 9
 switch_back_when_empty = false
 workspace_names = [
-  "Code",
-  "Temp",
-  "Web",
-  "Read",
-  "Agent",
-  "W6",
-  "W7",
-  "Plan",
-  "Mesg"
+    "Code",
+    "Temp",
+    "Web",
+    "AI",
+    "Lab",
+    "Media",
+    "Files",
+    "Plan",
+    "Chat"
 ]
 workspace_auto_back_and_forth = false
 workspace_rules = [
@@ -149,11 +151,10 @@ workspace_rules = [
 ]
 app_rules = [
   { app_id = "com.apple.Calculator", floating = true },
-  { app_id = "com.apple.systempreferences", floating = true },
-  { app_id = "app.zen-browser.zen", floating = false, focus = false, workspace = 2 },
-  { app_id = "org.zotero.zotero", floating = false, focus = false, workspace = 3 },
-  { app_id = "com.apple.iCal", floating = false, focus = false, workspace = 7 },
+  { app_id = "com.apple.systempreferences", focus = true, floating = true },
+  { app_id = "org.zotero.zotero", floating = false, focus = true, workspace = 3 },
+  { app_id = "com.apple.iCal", floating = false, focus = true, workspace = 7 },
   { app_id = "com.tencent.qq", floating = false, focus = false, workspace = 8 },
   { app_id = "com.tencent.xinWeChat", floating = false, focus = false, workspace = 8 },
-  { app_id = "com.apple.mail", floating = false, focus = false, workspace = 8 },
+  { app_id = "com.apple.mail", floating = false, focus = true, workspace = 8 },
 ]

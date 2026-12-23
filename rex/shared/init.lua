@@ -10,7 +10,7 @@ else
 end
 
 -- if using pack
-local plugin = table.concat({ data, "site", "pack", "core", "opt", "rex-navigator.nvim" }, sep)
+local plugin = table.concat({ data, "site", "pack", "dev", "opt", "rex-navigator.nvim" }, sep)
 -- if using lazy.nvim
 -- local plugin = table.concat({ data, "lazy", "rex-navigator.nvim" }, sep)
 

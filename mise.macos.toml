@@ -52,6 +52,11 @@ mode = "symlink"
 source = "newsboat/macos/urls"
 mode = "symlink"
 
+# pi-roam
+[dotfiles."~/.config/pi"]
+source = "pi-roam/macos"
+mode = "symlink-each"
+
 # rift
 [dotfiles."~/.config/rift"]
 source = "rift/macos"
@@ -134,6 +139,9 @@ mode = "symlink"
 "brew-cask:zotero" = "latest"
 "brew-cask:mactex-no-gui" = "latest"         # 6.9G
 "brew-cask:skim" = "latest"
+"brew-cask:harper-desktop" = "latest"
+"brew-cask:pi-roam" = "latest"
+"brew-cask:macshot" = "latest"
 
 [bootstrap.user]
 login_shell = "bash"
