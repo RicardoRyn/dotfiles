@@ -1,7 +1,7 @@
 require("hs.ipc")
 require("modules.copy_bundle_id")
 require("modules.zen_tabs")
-require("modules.glass_launcher")
+-- require("modules.glass_launcher")
 
 -- reload the notification
 local key = "ReloadWatcher"

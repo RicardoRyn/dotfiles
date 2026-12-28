@@ -121,6 +121,8 @@ mode = "symlink"
 "brew:fzf" = "latest"
 "brew:resvg" = "latest"
 "brew:tokei" = "latest"
+"brew:hugo" = "latest"
+"brew:dart-sass" = "latest"
 "brew:bash-completion@2" = "latest" # 配套 flyline；brew bash 是 5.x，必须用 @2（不带 @2 的是给 Bash 3 的）
 "brew:pi-coding-agent" = "latest" # 社区 formula；更新用 brew upgrade，不用 pi update
 "brew:ffmpeg-full" = "latest"     # keg-only，PATH 见 bashrc
@@ -139,9 +141,10 @@ mode = "symlink"
 "brew-cask:zotero" = "latest"
 "brew-cask:mactex-no-gui" = "latest"         # 6.9G
 "brew-cask:skim" = "latest"
-"brew-cask:harper-desktop" = "latest"
 "brew-cask:pi-roam" = "latest"
 "brew-cask:macshot" = "latest"
+"brew-cask:status-trio" = "latest"
+"brew-cask:mailx" = "latest"
 
 [bootstrap.user]
 login_shell = "bash"
