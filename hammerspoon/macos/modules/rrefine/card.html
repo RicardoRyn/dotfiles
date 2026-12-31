@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: rgba(250, 250, 252, 0.985);
+    --footer-bg: rgba(244, 244, 247, 0.9);
+    --surface: rgba(120, 120, 128, 0.075);
+    --border: rgba(60, 60, 67, 0.14);
+    --border-strong: rgba(60, 60, 67, 0.24);
+    --fg: #1c1c1e;
+    --muted: #6c6c70;
+    --accent: #0a66d8;
+    --accent-hover: #0856b8;
+    --accent-soft: rgba(10, 102, 216, 0.12);
+    --success: #1f8a4c;
+    --success-hover: #17713d;
+    --danger: #c42b1c;
+    --danger-bg: #c42b1c;
+    --danger-hover: #a82216;
+    --loc-bg: rgba(255, 204, 0, 0.16);
+    --loc-ring: rgba(180, 130, 0, 0.45);
+    --del-fg: #b3261e;
+    --del-bg: rgba(255, 59, 48, 0.14);
+    --ins-fg: #157347;
+    --ins-bg: rgba(52, 199, 89, 0.17);
+    --grammar-bg: rgba(10, 102, 216, 0.12);
+    --grammar-fg: #0a5bc4;
+    --fluency-bg: rgba(175, 82, 222, 0.14);
+    --fluency-fg: #8e3eb8;
+    --btn-bg: rgba(255, 255, 255, 0.7);
+    --btn-hover: rgba(0, 0, 0, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: rgba(30, 30, 32, 0.985);
+      --footer-bg: rgba(38, 38, 41, 0.9);
+      --surface: rgba(255, 255, 255, 0.065);
+      --border: rgba(255, 255, 255, 0.13);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --fg: #f2f2f7;
+      --muted: #a1a1a6;
+      --accent: #4c9aff;
+      --accent-hover: #6aabff;
+      --accent-soft: rgba(76, 154, 255, 0.18);
+      --success: #30a461;
+      --success-hover: #3bb56d;
+      --danger: #ff6961;
+      --danger-bg: #d13b2e;
+      --danger-hover: #b83226;
+      --loc-bg: rgba(255, 214, 10, 0.14);
+      --loc-ring: rgba(255, 214, 10, 0.45);
+      --del-fg: #ff8a80;
+      --del-bg: rgba(255, 69, 58, 0.18);
+      --ins-fg: #7ee787;
+      --ins-bg: rgba(63, 185, 80, 0.2);
+      --grammar-bg: rgba(76, 154, 255, 0.18);
+      --grammar-fg: #79b8ff;
+      --fluency-bg: rgba(191, 90, 242, 0.2);
+      --fluency-fg: #d0a9f5;
+      --btn-bg: rgba(255, 255, 255, 0.075);
+      --btn-hover: rgba(255, 255, 255, 0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .header {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 10px 9px 14px;
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .drag-area {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: default;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+  .counter {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pin-btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--btn-bg);
+    color: var(--muted);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pin-btn:hover { background: var(--btn-hover); }
+  .pin-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .icon-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .icon-btn:hover { background: var(--btn-hover); color: var(--fg); }
+  .content {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 14px 16px 12px;
+  }
+  .content::-webkit-scrollbar { width: 8px; }
+  .content::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  .loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 2px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .spinner {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .suggestion-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .kind {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .kind.grammar { background: var(--grammar-bg); color: var(--grammar-fg); }
+  .kind.fluency { background: var(--fluency-bg); color: var(--fluency-fg); }
+  .context {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+    font-size: 13.5px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .context del {
+    color: var(--del-fg);
+    background: var(--del-bg);
+    text-decoration: line-through;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+  .context ins {
+    color: var(--ins-fg);
+    background: var(--ins-bg);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+  .change-location {
+    background: var(--loc-bg);
+    box-shadow: 0 0 0 1px var(--loc-ring);
+    border-radius: 3px;
+    padding: 1px 2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .reason {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .explain {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 12.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .explain .placeholder { color: var(--muted); font-style: italic; }
+  .explain .error { color: var(--danger); }
+  .blink-cursor {
+    display: inline-block;
+    width: 6px;
+    height: 12px;
+    margin-left: 2px;
+    vertical-align: -1px;
+    background: var(--accent);
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .done { padding: 6px 2px; }
+  .done-title { font-weight: 600; font-size: 14px; }
+  .done-sub { margin-top: 4px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+  .footer {
+    flex: none;
+    border-top: 1px solid var(--border);
+    padding: 8px 10px;
+    background: var(--footer-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 26px;
+  }
+  .nav-arrows { display: flex; align-items: center; gap: 6px; }
+  .nav-btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--btn-bg);
+    color: var(--fg);
+    border-radius: 7px;
+    width: 30px;
+    height: 26px;
+    padding: 0 0 2px;
+    font: inherit;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--btn-hover); }
+  .nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .status {
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .action-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--btn-bg);
+    color: var(--fg);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) { background: var(--btn-hover); }
+  .btn:active:not(:disabled) { transform: translateY(0.5px); }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn.success {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+    font-weight: 600;
+  }
+  .btn.success:hover:not(:disabled) { background: var(--success-hover); }
+  .btn.danger {
+    background: var(--danger-bg);
+    border-color: var(--danger-bg);
+    color: #fff;
+    font-weight: 600;
+  }
+  .btn.danger:hover:not(:disabled) { background: var(--danger-hover); }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="header">
+    <div class="drag-area" id="dragArea">
+      <span class="brand">rrefine</span>
+      <span class="counter" id="counter"></span>
+    </div>
+    <button class="pin-btn" id="pinBtn" type="button" title="Keep card open when it loses focus">Pin</button>
+    <button class="icon-btn" id="closeIconBtn" type="button" title="Close" aria-label="Close">×</button>
+  </div>
+  <div class="content" id="content"></div>
+  <div class="footer">
+    <div class="nav-row hidden" id="navRow">
+      <div class="nav-arrows" id="navArrows">
+        <button class="nav-btn" id="prevBtn" type="button" title="Previous suggestion" aria-label="Previous suggestion">‹</button>
+        <button class="nav-btn" id="nextBtn" type="button" title="Next suggestion" aria-label="Next suggestion">›</button>
+      </div>
+      <span class="status" id="acceptedStatus"></span>
+    </div>
+    <div class="action-group" id="loadingActions">
+      <button class="btn" id="cancelBtn" type="button">Cancel</button>
+    </div>
+    <div class="action-group hidden" id="suggestionActions">
+      <button class="btn success" id="acceptBtn" type="button">Accept</button>
+      <button class="btn danger" id="dismissBtn" type="button">Dismiss</button>
+      <button class="btn" id="explainBtn" type="button">Explain</button>
+      <button class="btn" id="undoBtn" type="button">Undo last accept</button>
+      <button class="btn primary" id="writeBtn" type="button">Write back</button>
+      <button class="btn" id="copyBtn" type="button">Copy result</button>
+      <button class="btn" id="closeBtn" type="button">Close</button>
+    </div>
+    <div class="action-group hidden" id="doneActions">
+      <button class="btn" id="doneUndoBtn" type="button">Undo last accept</button>
+      <button class="btn primary" id="doneWriteBtn" type="button">Write back</button>
+      <button class="btn" id="doneCopyBtn" type="button">Copy result</button>
+      <button class="btn" id="doneCloseBtn" type="button">Close</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var state = null;
+  var resizeTimer = null;
+  var lastSuggestionId = null;
+  var pendingCenter = false;
+  var centerUntilTimer = null;
+  var centerResizeTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function post(msg) {
+    try {
+      window.webkit.messageHandlers.rrefine.postMessage(msg);
+    } catch (err) {
+      // Running outside Hammerspoon (preview): ignore.
+    }
+  }
+
+  function on(id, action) {
+    var node = $(id);
+    if (!node) { return; }
+    node.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      post({ action: action });
+    });
+  }
+
+  on("pinBtn", "pin");
+  on("closeIconBtn", "close");
+  on("cancelBtn", "cancel");
+  on("acceptBtn", "accept");
+  on("dismissBtn", "dismiss");
+  on("explainBtn", "explain");
+  on("prevBtn", "prev");
+  on("nextBtn", "next");
+  on("undoBtn", "undo");
+  on("writeBtn", "write");
+  on("copyBtn", "copy");
+  on("closeBtn", "close");
+  on("doneUndoBtn", "undo");
+  on("doneWriteBtn", "write");
+  on("doneCopyBtn", "copy");
+  on("doneCloseBtn", "close");
+
+  var dragArea = $("dragArea");
+  dragArea.addEventListener("mousedown", function (ev) {
+    if (ev.button !== 0) { return; }
+    ev.preventDefault();
+    post({ action: "dragStart" });
+  });
+
+  window.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && state && state.view === "loading") {
+      ev.preventDefault();
+      post({ action: "cancel" });
+    }
+  });
+
+  function scheduleResize() {
+    if (resizeTimer) { clearTimeout(resizeTimer); }
+    resizeTimer = setTimeout(reportHeight, 25);
+  }
+
+  function reportHeight() {
+    resizeTimer = null;
+    if (!state) { return; }
+    var card = $("card");
+    if (!card) { return; }
+    var clone = card.cloneNode(true);
+    clone.style.position = "fixed";
+    clone.style.left = "-10000px";
+    clone.style.top = "0";
+    clone.style.width = window.innerWidth + "px";
+    clone.style.height = "auto";
+    clone.style.maxHeight = "none";
+    clone.style.visibility = "hidden";
+    clone.style.display = "flex";
+    document.body.appendChild(clone);
+    var h = Math.ceil(clone.getBoundingClientRect().height);
+    clone.remove();
+    if (h > 0) {
+      post({ action: "resize", height: h });
+    }
+  }
+
+  function makeElement(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) { node.className = className; }
+    if (text !== undefined && text !== null) { node.textContent = text; }
+    return node;
+  }
+
+  function renderLoading(content) {
+    var wrap = makeElement("div", "loading");
+    wrap.appendChild(makeElement("div", "spinner"));
+    wrap.appendChild(makeElement("span", null, "Checking…"));
+    content.appendChild(wrap);
+  }
+
+  function renderSuggestion(content, sugg) {
+    var meta = makeElement("div", "suggestion-meta");
+    var kind = makeElement("span", "kind " + (sugg.kind === "fluency" ? "fluency" : "grammar"),
+      sugg.kind === "fluency" ? "Fluency" : "Grammar");
+    meta.appendChild(kind);
+    content.appendChild(meta);
+
+    var ctx = sugg.context || {};
+    var context = makeElement("div", "context");
+    context.appendChild(document.createTextNode(typeof ctx.before === "string" ? ctx.before : ""));
+    var loc = makeElement("span", "change-location");
+    var runs = Array.isArray(ctx.diff) ? ctx.diff : [];
+    runs.forEach(function (run) {
+      var tag = run.kind === "delete" ? "del" : (run.kind === "insert" ? "ins" : "span");
+      loc.appendChild(makeElement(tag, null, run.text || ""));
+    });
+    context.appendChild(loc);
+    context.appendChild(document.createTextNode(typeof ctx.after === "string" ? ctx.after : ""));
+    content.appendChild(context);
+
+    if (sugg.message && sugg.message.length > 0) {
+      content.appendChild(makeElement("div", "reason", sugg.message));
+    }
+
+    var explanation = typeof sugg.explanation === "string" ? sugg.explanation : "";
+    var explainError = typeof sugg.explainError === "string" ? sugg.explainError : "";
+    if (sugg.explaining || explanation.length > 0 || explainError.length > 0) {
+      var box = makeElement("div", "explain");
+      if (explanation.length > 0) {
+        box.appendChild(document.createTextNode(explanation));
+        if (sugg.explaining) {
+          box.appendChild(makeElement("span", "blink-cursor"));
+        }
+      } else if (sugg.explaining) {
+        box.appendChild(makeElement("span", "placeholder", "Explaining…"));
+        box.appendChild(makeElement("span", "blink-cursor"));
+      }
+      if (explainError.length > 0) {
+        if (box.childNodes.length > 0) {
+          box.appendChild(document.createElement("br"));
+        }
+        box.appendChild(makeElement("span", "error", explainError));
+      }
+      content.appendChild(box);
+    }
+  }
+
+  function renderDone(content, s) {
+    var wrap = makeElement("div", "done");
+    wrap.appendChild(makeElement("div", "done-title", "All suggestions handled"));
+    var sub;
+    if (s.acceptedCount > 0) {
+      var noun = s.acceptedCount === 1 ? "suggestion" : "suggestions";
+      sub = s.acceptedCount + " " + noun + " accepted. Review or write back the changes.";
+    } else {
+      sub = "No changes were accepted.";
+    }
+    wrap.appendChild(makeElement("div", "done-sub", sub));
+    content.appendChild(wrap);
+  }
+
+  function setDisabled(id, disabled) {
+    var node = $(id);
+    if (node) { node.disabled = !!disabled; }
+  }
+
+  function setHidden(id, hidden) {
+    var node = $(id);
+    if (!node) { return; }
+    if (hidden) { node.classList.add("hidden"); }
+    else { node.classList.remove("hidden"); }
+  }
+
+  function scrollToChange(content) {
+    if (!content) { return; }
+    var loc = content.querySelector(".change-location");
+    if (!loc) { return; }
+    var contentRect = content.getBoundingClientRect();
+    var locRect = loc.getBoundingClientRect();
+    var locTop = locRect.top - contentRect.top + content.scrollTop;
+    var free = Math.max(0, content.clientHeight - locRect.height);
+    content.scrollTop = Math.max(0, locTop - free / 2);
+  }
+
+  function centerAfterResize() {
+    if (!pendingCenter || !state) { return; }
+    if (centerResizeTimer) { clearTimeout(centerResizeTimer); }
+    centerResizeTimer = setTimeout(function () {
+      centerResizeTimer = null;
+      if (!pendingCenter || !state) { return; }
+      scrollToChange($("content"));
+    }, 30);
+  }
+
+  window.addEventListener("resize", centerAfterResize);
+
+  function render() {
+    if (!state) { return; }
+    var content = $("content");
+    var scrollTop = content.scrollTop;
+    content.replaceChildren();
+
+    var view = state.view || "loading";
+    var sugg = state.suggestion || null;
+    var loading = view === "loading";
+    var showingSuggestion = view === "suggestions" && !!sugg;
+
+    // Header
+    var pinned = !!state.pinned;
+    var pinBtn = $("pinBtn");
+    pinBtn.textContent = pinned ? "Pinned" : "Pin";
+    pinBtn.classList.toggle("active", pinned);
+    pinBtn.title = pinned ? "Unpin: close when the card loses focus" : "Pin: keep the card open when it loses focus";
+
+    var counter = $("counter");
+    if (loading) {
+      counter.textContent = "Checking…";
+    } else if (showingSuggestion) {
+      counter.textContent = "Suggestion " + sugg.index + " of " + sugg.pendingCount;
+    } else {
+      counter.textContent = "All suggestions handled";
+    }
+
+    // Content
+    if (loading) {
+      renderLoading(content);
+    } else if (showingSuggestion) {
+      renderSuggestion(content, sugg);
+    } else {
+      renderDone(content, state);
+    }
+    content.scrollTop = scrollTop;
+
+    // Footer visibility
+    setHidden("loadingActions", !loading);
+    setHidden("suggestionActions", !showingSuggestion);
+    setHidden("doneActions", !(view === "done"));
+
+    var acceptedCount = state.acceptedCount || 0;
+    var showNavRow = !loading && (showingSuggestion || acceptedCount > 0);
+    setHidden("navRow", !showNavRow);
+    setHidden("navArrows", !showingSuggestion);
+    var acceptedStatus = $("acceptedStatus");
+    if (!loading && acceptedCount > 0) {
+      acceptedStatus.textContent = "Accepted " + acceptedCount;
+    } else {
+      acceptedStatus.textContent = "";
+    }
+
+    // Buttons
+    var canUndo = !!state.canUndo;
+    var canWrite = !!state.canWrite;
+    var canCopy = !!state.canCopy;
+    var copied = !!state.copied;
+
+    if (showingSuggestion) {
+      setDisabled("acceptBtn", false);
+      setDisabled("dismissBtn", false);
+      var explainBtn = $("explainBtn");
+      explainBtn.textContent = sugg.explaining ? "Stop explanation" : "Explain";
+      setDisabled("explainBtn", false);
+      var pendingCount = sugg.pendingCount || 1;
+      setDisabled("prevBtn", pendingCount <= 1);
+      setDisabled("nextBtn", pendingCount <= 1);
+      setDisabled("undoBtn", !canUndo);
+      setDisabled("writeBtn", !canWrite);
+      var copyBtn = $("copyBtn");
+      copyBtn.textContent = copied ? "Copied" : "Copy result";
+      setDisabled("copyBtn", !canCopy);
+    }
+
+    if (view === "done") {
+      setDisabled("doneUndoBtn", !canUndo);
+      setDisabled("doneWriteBtn", !canWrite);
+      var doneCopy = $("doneCopyBtn");
+      doneCopy.textContent = copied ? "Copied" : "Copy result";
+      setDisabled("doneCopyBtn", !canCopy);
+    }
+
+    var currentSuggestionId = showingSuggestion ? sugg.id : null;
+    if (showingSuggestion && currentSuggestionId !== lastSuggestionId) {
+      pendingCenter = true;
+      scrollToChange(content);
+      if (centerUntilTimer) { clearTimeout(centerUntilTimer); }
+      centerUntilTimer = setTimeout(function () {
+        centerUntilTimer = null;
+        pendingCenter = false;
+      }, 400);
+    } else if (!showingSuggestion) {
+      pendingCenter = false;
+    }
+    lastSuggestionId = currentSuggestionId;
+
+    scheduleResize();
+  }
+
+  window.rrefine = {
+    setState: function (nextState) {
+      state = nextState;
+      render();
+    }
+  };
+
+  post({ action: "ready" });
+})();
+</script>
+</body>
+</html>
