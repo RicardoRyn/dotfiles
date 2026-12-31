@@ -9,7 +9,7 @@ function M.new(originalText, rawSuggestions)
   local st = {
     originalText = originalText,
     suggestions = {},
-    acceptedStack = {},
+    history = {},
     explanations = {},
     explainErrors = {},
     explainingId = nil,
@@ -58,7 +58,13 @@ function M.pending(st)
 end
 
 function M.acceptedCount(st)
-  return #st.acceptedStack
+  local count = 0
+  for _, s in ipairs(st.suggestions) do
+    if s.status == "accepted" then
+      count = count + 1
+    end
+  end
+  return count
 end
 
 local function indexInPending(st, id)
@@ -100,7 +106,7 @@ function M.accept(st, id)
     return false
   end
   s.status = "accepted"
-  st.acceptedStack[#st.acceptedStack + 1] = id
+  st.history[#st.history + 1] = { id = id, action = "accept" }
   st.currentId = chooseNextPending(st, id)
   return true
 end
@@ -111,21 +117,22 @@ function M.dismiss(st, id)
     return false
   end
   s.status = "dismissed"
+  st.history[#st.history + 1] = { id = id, action = "dismiss" }
   st.currentId = chooseNextPending(st, id)
   return true
 end
 
 function M.undo(st)
-  local id = table.remove(st.acceptedStack)
-  if not id then
+  local entry = table.remove(st.history)
+  if not entry then
     return nil
   end
-  local s = M.byId(st, id)
+  local s = M.byId(st, entry.id)
   if s then
     s.status = "pending"
-    st.currentId = id
+    st.currentId = entry.id
   end
-  return id
+  return entry.id, entry.action
 end
 
 function M.prev(st)
@@ -178,17 +185,27 @@ end
 function M.view(st)
   local pending = M.pending(st)
   local cur = M.current(st)
+  local acceptedCount = M.acceptedCount(st)
+  local working = M.stagedText(st)
   local view = {
     view = cur and "suggestions" or "done",
-    acceptedCount = M.acceptedCount(st),
+    acceptedCount = acceptedCount,
     pendingCount = #pending,
     totalCount = #st.suggestions,
-    canUndo = #st.acceptedStack > 0,
-    canWrite = #st.acceptedStack > 0,
-    canCopy = #st.acceptedStack > 0,
+    canUndo = #st.history > 0,
+    canWrite = acceptedCount > 0,
+    canCopy = acceptedCount > 0,
   }
   if cur then
     local idx = indexInPending(st, cur.id) or 1
+    local shift = 0
+    for _, s in ipairs(st.suggestions) do
+      if s.status == "accepted" and s.start < cur.start then
+        shift = shift + #s.replacement - #s.original
+      end
+    end
+    local startInWorking = cur.start + shift
+    local stopInWorking = startInWorking + #cur.original - 1
     view.suggestion = {
       id = cur.id,
       index = idx,
@@ -196,14 +213,16 @@ function M.view(st)
       kind = cur.kind,
       message = cur.message,
       context = {
-        before = st.originalText:sub(1, cur.start - 1),
+        before = working:sub(1, startInWorking - 1),
         diff = cur.diff,
-        after = st.originalText:sub(cur.stop + 1),
+        after = working:sub(stopInWorking + 1),
       },
       explanation = st.explanations[cur.id] or "",
       explainError = st.explainErrors[cur.id] or nil,
       explaining = st.explainingId == cur.id,
     }
+  elseif acceptedCount > 0 then
+    view.finalText = working
   end
   return view
 end

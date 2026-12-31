@@ -266,6 +266,7 @@
   }
   @keyframes blink { 50% { opacity: 0; } }
   .done { padding: 6px 2px; }
+  .final-context { margin-top: 10px; }
   .done-title { font-weight: 600; font-size: 14px; }
   .done-sub { margin-top: 4px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
   .footer {
@@ -382,13 +383,13 @@
       <button class="btn success" id="acceptBtn" type="button">Accept</button>
       <button class="btn danger" id="dismissBtn" type="button">Dismiss</button>
       <button class="btn" id="explainBtn" type="button">Explain</button>
-      <button class="btn" id="undoBtn" type="button">Undo last accept</button>
+      <button class="btn" id="undoBtn" type="button" title="Undo last accept or dismiss">Undo</button>
       <button class="btn primary" id="writeBtn" type="button">Write back</button>
       <button class="btn" id="copyBtn" type="button">Copy result</button>
       <button class="btn" id="closeBtn" type="button">Close</button>
     </div>
     <div class="action-group hidden" id="doneActions">
-      <button class="btn" id="doneUndoBtn" type="button">Undo last accept</button>
+      <button class="btn" id="doneUndoBtn" type="button" title="Undo last accept or dismiss">Undo</button>
       <button class="btn primary" id="doneWriteBtn" type="button">Write back</button>
       <button class="btn" id="doneCopyBtn" type="button">Copy result</button>
       <button class="btn" id="doneCloseBtn" type="button">Close</button>
@@ -557,6 +558,9 @@
     }
     wrap.appendChild(makeElement("div", "done-sub", sub));
     content.appendChild(wrap);
+    if (typeof s.finalText === "string" && s.finalText.length > 0) {
+      content.appendChild(makeElement("div", "context final-context", s.finalText));
+    }
   }
 
   function setDisabled(id, disabled) {
@@ -629,7 +633,7 @@
     } else {
       renderDone(content, state);
     }
-    content.scrollTop = scrollTop;
+    content.scrollTop = view === "done" ? 0 : scrollTop;
 
     // Footer visibility
     setHidden("loadingActions", !loading);
