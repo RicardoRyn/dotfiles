@@ -4,7 +4,6 @@
   "defaultModel": "group/smart-split",
   "packages": [
     "npm:pi-exa",
-    "npm:@plannotator/pi-extension",
     "npm:pi-rewind",
     "npm:pi-tidy",
     "npm:pi-btw"
