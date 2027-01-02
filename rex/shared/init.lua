@@ -1,3 +1,4 @@
+-- rex-navigator.nvim
 local is_windows = package.config:sub(1, 1) == "\\"
 local sep = is_windows and "\\" or "/"
 
@@ -20,3 +21,6 @@ end)
 if not ok then
   rex.log("warn", "rex-navigator not loaded: " .. tostring(err))
 end
+
+-- markdown-preview
+require("plugins.markdown-preview").setup{}
